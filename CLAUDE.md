@@ -535,6 +535,22 @@ Modello **freemium**:
 | Sito web GitHub Pages | Repository separato `LeTavoleDiAshanSite`; HTML/CSS statico; homepage con hero scriptorium, gallery screenshot, sezione features, privacy policy; live su `teologoeretico1975.github.io/LeTavoleDiAshanSite/` |
 | Hero background | Immagine scriptorium (monaci di spalle, candele, manoscritti) — coerente con l'estetica dark fantasy del gioco |
 
+### Completato in sessione (2026-06-29 — Icona app + UI mobile)
+
+| Componente | Note |
+|---|---|
+| Icona app | `assets/icons/icon.png` (512×512px); `project.godot` aggiornato (`config/icon`); `export_presets.cfg`: `application/icon`, `launcher_icons/main_192x192`, `launcher_icons/adaptive_foreground_432x432` |
+| Viewport mobile | `project.godot`: `window/size/viewport_width=720`, `window/size/viewport_height=1280`, `window/stretch/mode="canvas_items"`, `window/stretch/aspect="expand"` — scaling corretto su Android |
+| `GameBoard` — dimensioni mobile | `TILE_SIZE` 120→160; font tile 3×3 52→68, 4×4 36→46; HUD font ingranditi (back 18→26, ⚙ 22→30, titolo 20→26, mosse 26→34, monete 18→24); hint button 40px→64px alto, font 17→22 |
+| `MainMenu` — dimensioni mobile | Titolo font 48→60; pulsanti 280×62→360×76, font 26→32 |
+| `ChapterSelect` — dimensioni mobile | Back button ancorato (non hardcoded), font 18→26, touch target 60px alto; titolo 32→36; card height 90→110px; font card 22→28, progresso 16→20; lista centrata verticalmente con pattern spacer |
+| `LevelSelect` — dimensioni mobile | Back button ancorato, font 18→26, touch target 60px alto; titolo 28→34; `BTN_SIZE` 110→140, font 28; griglia centrata verticalmente con pattern spacer |
+| `DiaryScreen` — layout | Rimosso `ScrollContainer` (causava testo invisibile in catene di container); `Label` direttamente nel VBox con `SIZE_EXPAND_FILL`; vignetta 200→300px; font header 14→18, titolo 20→28, testo 18→22; pulsante CONTINUA 200×48→280×64; centrato verticalmente con pattern spacer |
+
+**Pattern lezione — centramento verticale lista a larghezza piena:** usare VBox esterno con `spacer (SIZE_EXPAND_FILL) + contenuto + spacer (SIZE_EXPAND_FILL)`. `CenterContainer` è sbagliato: comprime i figli alla dimensione minima, distruggendo card e label.
+
+**Pattern lezione — `ScrollContainer` in catene di container:** `ScrollContainer` non riceve larghezza dai genitori prima del layout pass se è innestato in più VBox/MarginContainer. La soluzione è usare `Label` direttamente nel VBox con `SIZE_EXPAND_FILL` invece di `ScrollContainer + Label`.
+
 ### Open point
 
 _Nessuno._
