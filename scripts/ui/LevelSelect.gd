@@ -175,12 +175,26 @@ func _build_level_grid() -> void:
 	scroll.vertical_scroll_mode   = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	add_child(scroll)
 
+	# VBox esterno con spacer sopra/sotto per centrare verticalmente.
+	var outer := VBoxContainer.new()
+	outer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	outer.size_flags_vertical   = Control.SIZE_EXPAND_FILL
+	scroll.add_child(outer)
+
+	var spacer_top := Control.new()
+	spacer_top.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	outer.add_child(spacer_top)
+
+	# HBoxContainer per centratura orizzontale della griglia.
 	var center := HBoxContainer.new()
 	center.name = "CenterBox"
 	center.alignment = BoxContainer.ALIGNMENT_CENTER
 	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	center.size_flags_vertical   = Control.SIZE_EXPAND_FILL
-	scroll.add_child(center)
+	outer.add_child(center)
+
+	var spacer_bot := Control.new()
+	spacer_bot.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	outer.add_child(spacer_bot)
 
 	var grid_wrap := MarginContainer.new()
 	grid_wrap.name = "GridWrap"
