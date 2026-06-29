@@ -31,7 +31,7 @@ extends Control
 # Costanti di layout e palette
 # ---------------------------------------------------------------------------
 
-const TILE_SIZE: float = 120.0
+const TILE_SIZE: float = 160.0
 const TILE_GAP: float = 0.0
 
 # Dimensione griglia: derivata dai dati del livello in _load_level().
@@ -281,11 +281,11 @@ func _setup_hud() -> void:
 	hud.anchor_right  = 1.0
 	hud.anchor_top    = 0.0
 	hud.anchor_bottom = 0.0
-	hud.offset_left   = 8.0
-	hud.offset_right  = -8.0
-	hud.offset_top    = 8.0
-	hud.offset_bottom = 110.0
-	hud.add_theme_constant_override("separation", 2)
+	hud.offset_left   = 12.0
+	hud.offset_right  = -12.0
+	hud.offset_top    = 12.0
+	hud.offset_bottom = 150.0
+	hud.add_theme_constant_override("separation", 6)
 	add_child(hud)
 
 	# ── Riga 1: pulsanti navigazione ──────────────────────────────────────────
@@ -299,7 +299,8 @@ func _setup_hud() -> void:
 		var btn_back := Button.new()
 		btn_back.name = "BackButton"
 		btn_back.text = tr("BTN_BACK_MAP")
-		btn_back.add_theme_font_size_override("font_size", 18)
+		btn_back.custom_minimum_size = Vector2(0.0, 56.0)
+		btn_back.add_theme_font_size_override("font_size", 26)
 		btn_back.add_theme_color_override("font_color", COL_TILE)
 		var s_back_n := StyleBoxFlat.new()
 		s_back_n.bg_color = Color(0, 0, 0, 0)
@@ -319,7 +320,8 @@ func _setup_hud() -> void:
 		var btn_cfg := Button.new()
 		btn_cfg.name = "SettingsButton"
 		btn_cfg.text = "⚙"
-		btn_cfg.add_theme_font_size_override("font_size", 22)
+		btn_cfg.custom_minimum_size = Vector2(56.0, 56.0)
+		btn_cfg.add_theme_font_size_override("font_size", 30)
 		btn_cfg.add_theme_color_override("font_color", COL_TILE)
 		var s_cfg_n := StyleBoxFlat.new()
 		s_cfg_n.bg_color = Color(0, 0, 0, 0)
@@ -344,7 +346,7 @@ func _setup_hud() -> void:
 	_label_title.name = "LabelTitle"
 	_label_title.text = tr("DAILY_PUZZLE_TITLE") if _is_daily_mode \
 		else tr("LEVEL_%d_%d_TITLE" % [chapter, level_id])
-	_label_title.add_theme_font_size_override("font_size", 20)
+	_label_title.add_theme_font_size_override("font_size", 26)
 	_label_title.add_theme_color_override("font_color", COL_TILE)
 	_label_title.mouse_filter         = Control.MOUSE_FILTER_IGNORE
 	_label_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -358,7 +360,7 @@ func _setup_hud() -> void:
 	_label_moves = Label.new()
 	_label_moves.name = "LabelMoves"
 	_label_moves.text = tr("HUD_MOVES") % 0
-	_label_moves.add_theme_font_size_override("font_size", 26)
+	_label_moves.add_theme_font_size_override("font_size", 34)
 	_label_moves.add_theme_color_override("font_color", COL_TILE)
 	_label_moves.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_label_moves.mouse_filter         = Control.MOUSE_FILTER_IGNORE
@@ -366,7 +368,7 @@ func _setup_hud() -> void:
 
 	_label_coins = Label.new()
 	_label_coins.name = "LabelCoins"
-	_label_coins.add_theme_font_size_override("font_size", 18)
+	_label_coins.add_theme_font_size_override("font_size", 24)
 	_label_coins.add_theme_color_override("font_color", COL_TILE)
 	_label_coins.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_label_coins.mouse_filter         = Control.MOUSE_FILTER_IGNORE
@@ -474,7 +476,7 @@ func _make_tile(board_index: int, tile_value: int = 0) -> Control:
 	if font != null:
 		label.add_theme_font_override("font", font)
 
-	var font_size: int = 52 if _grid_size == 3 else 36
+	var font_size: int = 68 if _grid_size == 3 else 46
 	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color",         Color(0.9,  0.78, 0.35, 1.0))
 	label.add_theme_color_override("font_outline_color", Color(0.0,  0.0,  0.0,  1.0))
@@ -1048,17 +1050,18 @@ func _setup_hint_button() -> void:
 	_btn_hint.add_theme_stylebox_override("disabled", style_disabled)
 	_btn_hint.add_theme_color_override("font_color",          COL_TILE_TEXT)
 	_btn_hint.add_theme_color_override("font_disabled_color", Color("7a6010"))
-	_btn_hint.add_theme_font_size_override("font_size", 17)
+	_btn_hint.add_theme_font_size_override("font_size", 22)
+	_btn_hint.custom_minimum_size = Vector2(200.0, 64.0)
 
 	# Posizionato in basso a destra — sotto la label monete.
 	_btn_hint.anchor_left   = 1.0
 	_btn_hint.anchor_right  = 1.0
 	_btn_hint.anchor_top    = 1.0
 	_btn_hint.anchor_bottom = 1.0
-	_btn_hint.offset_left   = -180.0
-	_btn_hint.offset_right  = -20.0
-	_btn_hint.offset_top    = -60.0
-	_btn_hint.offset_bottom = -20.0
+	_btn_hint.offset_left   = -220.0
+	_btn_hint.offset_right  = -12.0
+	_btn_hint.offset_top    = -76.0
+	_btn_hint.offset_bottom = -12.0
 
 	add_child(_btn_hint)
 	_refresh_hint_button()
