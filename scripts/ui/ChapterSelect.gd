@@ -31,8 +31,8 @@ const COL_TEXT_DARK  := Color("1a1000")
 # Layout
 # ---------------------------------------------------------------------------
 
-const CARD_HEIGHT:  float = 90.0
-const CARD_GAP:     float = 14.0
+const CARD_HEIGHT:  float = 110.0
+const CARD_GAP:     float = 16.0
 const CARD_WIDTH:   float = 520.0   # larghezza fissa card, centrata a schermo
 const NUM_CHAPTERS: int   = 6
 
@@ -63,8 +63,9 @@ func _setup_header() -> void:
 	var back_btn := Button.new()
 	back_btn.name = "BackBtn"
 	back_btn.text = tr("BTN_BACK_MENU")
-	back_btn.add_theme_font_size_override("font_size", 18)
+	back_btn.add_theme_font_size_override("font_size", 26)
 	back_btn.add_theme_color_override("font_color", COL_GOLD)
+	back_btn.custom_minimum_size = Vector2(120.0, 60.0)
 	var style_n := StyleBoxFlat.new()
 	style_n.bg_color = Color(0, 0, 0, 0)
 	var style_h := StyleBoxFlat.new()
@@ -72,15 +73,21 @@ func _setup_header() -> void:
 	back_btn.add_theme_stylebox_override("normal",  style_n)
 	back_btn.add_theme_stylebox_override("hover",   style_h)
 	back_btn.add_theme_stylebox_override("pressed", style_h)
-	back_btn.position = Vector2(16.0, 20.0)
-	back_btn.size     = Vector2(100.0, 36.0)
+	back_btn.anchor_left   = 0.0
+	back_btn.anchor_right  = 0.0
+	back_btn.anchor_top    = 0.0
+	back_btn.anchor_bottom = 0.0
+	back_btn.offset_left   = 8.0
+	back_btn.offset_right  = 128.0
+	back_btn.offset_top    = 8.0
+	back_btn.offset_bottom = 68.0
 	add_child(back_btn)
 	back_btn.pressed.connect(_on_back_to_menu)
 
 	var lbl := Label.new()
 	lbl.name = "LabelTitle"
 	lbl.text = tr("GAME_TITLE")
-	lbl.add_theme_font_size_override("font_size", 32)
+	lbl.add_theme_font_size_override("font_size", 36)
 	lbl.add_theme_color_override("font_color", COL_GOLD)
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -110,17 +117,22 @@ func _build_chapter_list() -> void:
 	scroll.anchor_bottom = 1.0
 	scroll.offset_left   = 20.0
 	scroll.offset_right  = -20.0
-	scroll.offset_top    = 80.0
+	scroll.offset_top    = 88.0
 	scroll.offset_bottom = -12.0
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.vertical_scroll_mode   = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	add_child(scroll)
 
+	var center := CenterContainer.new()
+	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	center.size_flags_vertical   = Control.SIZE_EXPAND_FILL
+	scroll.add_child(center)
+
 	var vbox := VBoxContainer.new()
 	vbox.name = "ChapterList"
 	vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vbox.add_theme_constant_override("separation", int(CARD_GAP))
-	scroll.add_child(vbox)
+	center.add_child(vbox)
 
 	for ch: int in range(1, NUM_CHAPTERS + 1):
 		var title: String = tr("CHAPTER_%d_TITLE" % ch)
@@ -175,8 +187,8 @@ func _make_chapter_card(
 	else:
 		lbl_title.text = "%s — 🔒" % ROMAN[ch - 1]
 		lbl_title.add_theme_color_override("font_color", COL_GOLD_DIM)
-	lbl_title.add_theme_font_size_override("font_size", 22)
-	lbl_title.position = Vector2(20.0, 12.0)
+	lbl_title.add_theme_font_size_override("font_size", 28)
+	lbl_title.position = Vector2(20.0, 14.0)
 	panel.add_child(lbl_title)
 
 	# Label progresso: "8/20 livelli · 18/60 stelle" (solo per capitoli sbloccati)
@@ -189,9 +201,9 @@ func _make_chapter_card(
 		var ts: int = progress.get("total_stars", 0)
 		var ms: int = progress.get("max_stars", 0)
 		lbl_prog.text = tr("PROGRESS_LABEL") % [cl, tl, ts, ms]
-		lbl_prog.add_theme_font_size_override("font_size", 16)
+		lbl_prog.add_theme_font_size_override("font_size", 20)
 		lbl_prog.add_theme_color_override("font_color", COL_GOLD_DIM)
-		lbl_prog.position = Vector2(20.0, 50.0)
+		lbl_prog.position = Vector2(20.0, 58.0)
 		panel.add_child(lbl_prog)
 
 	# Button trasparente sovrapposto — cattura i click sull'intera card.
