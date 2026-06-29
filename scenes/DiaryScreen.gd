@@ -18,9 +18,8 @@ var chapter_index: int = 0
 var level_index:   int = 0
 var next_scene:    String = ""
 
-var _root_control:     Control
-var _scroll_container: ScrollContainer
-var _text_label:       Label
+var _root_control: Control
+var _text_label:   Label
 var _btn_continue:     Button
 var _navigating:       bool = false
 
@@ -130,23 +129,16 @@ func _build_ui() -> void:
 			vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			vbox.add_child(vignette)
 
-	# ScrollContainer — scrollbar nascosta, scroll orizzontale disabilitato.
-	_scroll_container = ScrollContainer.new()
-	_scroll_container.size_flags_vertical    = Control.SIZE_FILL
-	_scroll_container.vertical_scroll_mode   = ScrollContainer.SCROLL_MODE_SHOW_NEVER
-	_scroll_container.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	vbox.add_child(_scroll_container)
-
 	_text_label = Label.new()
 	_text_label.name          = "TextLabel"
 	_text_label.text          = tr("LEVEL_%d_%d_DIARY" % [chapter_index, level_index])
 	_text_label.autowrap_mode = TextServer.AUTOWRAP_WORD
-	_text_label.size_flags_horizontal = Control.SIZE_FILL
+	_text_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_text_label.add_theme_font_size_override("font_size", 22)
 	_text_label.add_theme_color_override("font_color", COL_TEXT)
 	if font != null:
 		_text_label.add_theme_font_override("font", font)
-	_scroll_container.add_child(_text_label)
+	vbox.add_child(_text_label)
 
 	# Pulsante "Continua" — ancorato in basso al centro, fuori dal MarginContainer.
 	_btn_continue = Button.new()
@@ -188,32 +180,10 @@ func _build_ui() -> void:
 # ---------------------------------------------------------------------------
 
 func _start_sequence() -> void:
-	# Stabilizza il layout mentre la schermata è ancora invisibile (modulate.a = 0),
-	# così il glitch "rettangolo piccolo" non è mai visibile all'utente.
-	await get_tree().process_frame
-	await get_tree().process_frame
-	_text_label.custom_minimum_size.x = _scroll_container.size.x
 	await get_tree().process_frame
 
-	# Fade in solo dopo che il layout è già corretto.
 	var tween_in := create_tween()
 	tween_in.tween_property(_root_control, "modulate:a", 1.0, 0.4)
-	await tween_in.finished
-
-	# Pausa iniziale prima dell'autoscroll.
-	await get_tree().create_timer(2.0).timeout
-
-	# Autoscroll proporzionale alla lunghezza del testo (40 px/s — velocità leggibile).
-	var content_h:   float = _text_label.size.y
-	var visible_h:   float = _scroll_container.size.y
-	var scroll_dist: float = maxf(0.0, content_h - visible_h)
-
-	if scroll_dist > 1.0:
-		var duration: float = scroll_dist / 40.0
-		var tween_scroll := create_tween()
-		tween_scroll.tween_property(_scroll_container, "scroll_vertical", int(scroll_dist), duration)
-		# Non awaita il tween: l'autoscroll è un effetto, non un gate di uscita.
-		# Il giocatore può premere "Continua" in qualsiasi momento.
 
 
 # ---------------------------------------------------------------------------
