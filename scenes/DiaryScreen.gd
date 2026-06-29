@@ -60,25 +60,33 @@ func _build_ui() -> void:
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root_control.add_child(bg)
 
-	# Margini: margin_bottom 100 px per lasciare spazio al pulsante.
+	# Margini laterali e spazio in basso per il pulsante CONTINUA.
 	var margin := MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	margin.add_theme_constant_override("margin_left",   48)
 	margin.add_theme_constant_override("margin_right",  48)
-	margin.add_theme_constant_override("margin_top",    64)
+	margin.add_theme_constant_override("margin_top",    48)
 	margin.add_theme_constant_override("margin_bottom", 120)
 	_root_control.add_child(margin)
 
-	# CenterContainer centra il VBox verticalmente nell'area disponibile.
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	margin.add_child(center)
+	# VBox esterno con spacer per centrare verticalmente il contenuto.
+	var outer := VBoxContainer.new()
+	outer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	outer.size_flags_vertical   = Control.SIZE_EXPAND_FILL
+	margin.add_child(outer)
+
+	var spacer_top := Control.new()
+	spacer_top.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	outer.add_child(spacer_top)
 
 	var vbox := VBoxContainer.new()
 	vbox.add_theme_constant_override("separation", 24)
 	vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	center.add_child(vbox)
+	outer.add_child(vbox)
+
+	var spacer_bot := Control.new()
+	spacer_bot.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	outer.add_child(spacer_bot)
 
 	# Header.
 	var header := Label.new()
@@ -124,7 +132,7 @@ func _build_ui() -> void:
 
 	# ScrollContainer — scrollbar nascosta, scroll orizzontale disabilitato.
 	_scroll_container = ScrollContainer.new()
-	_scroll_container.size_flags_vertical    = Control.SIZE_SHRINK_CENTER
+	_scroll_container.size_flags_vertical    = Control.SIZE_FILL
 	_scroll_container.vertical_scroll_mode   = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	_scroll_container.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	vbox.add_child(_scroll_container)
