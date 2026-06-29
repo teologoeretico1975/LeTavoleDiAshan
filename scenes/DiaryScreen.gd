@@ -66,19 +66,26 @@ func _build_ui() -> void:
 	margin.add_theme_constant_override("margin_left",   48)
 	margin.add_theme_constant_override("margin_right",  48)
 	margin.add_theme_constant_override("margin_top",    64)
-	margin.add_theme_constant_override("margin_bottom", 100)
+	margin.add_theme_constant_override("margin_bottom", 120)
 	_root_control.add_child(margin)
 
+	# CenterContainer centra il VBox verticalmente nell'area disponibile.
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	margin.add_child(center)
+
 	var vbox := VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 16)
-	margin.add_child(vbox)
+	vbox.add_theme_constant_override("separation", 24)
+	vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	center.add_child(vbox)
 
 	# Header.
 	var header := Label.new()
 	header.name                 = "HeaderLabel"
 	header.text                 = tr("DIARY_HEADER")
 	header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	header.add_theme_font_size_override("font_size", 14)
+	header.add_theme_font_size_override("font_size", 18)
 	header.add_theme_color_override("font_color", COL_MUTED)
 	if font != null:
 		header.add_theme_font_override("font", font)
@@ -89,7 +96,7 @@ func _build_ui() -> void:
 	title_lbl.name                 = "LevelTitleLabel"
 	title_lbl.text                 = tr("LEVEL_%d_%d_TITLE" % [chapter_index, level_index])
 	title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title_lbl.add_theme_font_size_override("font_size", 20)
+	title_lbl.add_theme_font_size_override("font_size", 28)
 	title_lbl.add_theme_color_override("font_color", COL_TEXT)
 	if font != null:
 		title_lbl.add_theme_font_override("font", font)
@@ -100,8 +107,7 @@ func _build_ui() -> void:
 	sep.modulate = COL_MUTED
 	vbox.add_child(sep)
 
-	# Vignetta del capitolo — immagine narrativa tra separatore e testo.
-	# Altezza fissa 200px: abbastanza evocativa, non schiaccia il testo su schermi bassi.
+	# Vignetta del capitolo.
 	var vignette_path: String = "res://assets/art/vignette_chapter_%d.png" % chapter_index
 	if ResourceLoader.exists(vignette_path):
 		var vignette_tex := ResourceLoader.load(vignette_path) as Texture2D
@@ -111,18 +117,14 @@ func _build_ui() -> void:
 			vignette.texture      = vignette_tex
 			vignette.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			vignette.expand_mode  = TextureRect.EXPAND_IGNORE_SIZE
-			vignette.custom_minimum_size = Vector2(0, 200)
+			vignette.custom_minimum_size = Vector2(0, 300)
 			vignette.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			vbox.add_child(vignette)
 
 	# ScrollContainer — scrollbar nascosta, scroll orizzontale disabilitato.
-	# NOTA: il Label figlio non usa SIZE_EXPAND_FILL perché dentro ScrollContainer
-	# causerebbe larghezza indeterminata e il testo non si vedrebbe. La larghezza
-	# corretta viene imposta via custom_minimum_size.x in _start_sequence(),
-	# dopo che il layout è stabilizzato.
 	_scroll_container = ScrollContainer.new()
-	_scroll_container.size_flags_vertical    = Control.SIZE_EXPAND_FILL
+	_scroll_container.size_flags_vertical    = Control.SIZE_SHRINK_CENTER
 	_scroll_container.vertical_scroll_mode   = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	_scroll_container.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	vbox.add_child(_scroll_container)
@@ -131,9 +133,8 @@ func _build_ui() -> void:
 	_text_label.name          = "TextLabel"
 	_text_label.text          = tr("LEVEL_%d_%d_DIARY" % [chapter_index, level_index])
 	_text_label.autowrap_mode = TextServer.AUTOWRAP_WORD
-	# SIZE_FILL (non EXPAND_FILL): si adatta alla larghezza del container senza espanderlo.
 	_text_label.size_flags_horizontal = Control.SIZE_FILL
-	_text_label.add_theme_font_size_override("font_size", 18)
+	_text_label.add_theme_font_size_override("font_size", 22)
 	_text_label.add_theme_color_override("font_color", COL_TEXT)
 	if font != null:
 		_text_label.add_theme_font_override("font", font)
@@ -147,11 +148,11 @@ func _build_ui() -> void:
 	_btn_continue.anchor_right  = 0.5
 	_btn_continue.anchor_top    = 1.0
 	_btn_continue.anchor_bottom = 1.0
-	_btn_continue.offset_left   = -100.0
-	_btn_continue.offset_right  =  100.0
-	_btn_continue.offset_top    = -64.0
+	_btn_continue.offset_left   = -140.0
+	_btn_continue.offset_right  =  140.0
+	_btn_continue.offset_top    = -80.0
 	_btn_continue.offset_bottom = -16.0
-	_btn_continue.add_theme_font_size_override("font_size", 20)
+	_btn_continue.add_theme_font_size_override("font_size", 26)
 	_btn_continue.add_theme_color_override("font_color", COL_BTN_TEXT)
 	if font != null:
 		_btn_continue.add_theme_font_override("font", font)
