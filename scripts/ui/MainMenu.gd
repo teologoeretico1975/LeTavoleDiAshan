@@ -34,7 +34,7 @@ func _ready() -> void:
 
 	_lbl_title = Label.new()
 	_lbl_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_lbl_title.add_theme_font_size_override("font_size", 48)
+	_lbl_title.add_theme_font_size_override("font_size", 60)
 	_lbl_title.add_theme_color_override("font_color", COL_GOLD)
 	_lbl_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vbox.add_child(_lbl_title)
@@ -100,9 +100,9 @@ func _make_spacer(p_height: float) -> Control:
 func _make_btn_row(p_label: String, p_callback: Callable) -> HBoxContainer:
 	var btn := Button.new()
 	btn.text = p_label
-	btn.add_theme_font_size_override("font_size", 26)
+	btn.add_theme_font_size_override("font_size", 32)
 	btn.add_theme_color_override("font_color", COL_BG)
-	btn.custom_minimum_size = Vector2(280, 62)
+	btn.custom_minimum_size = Vector2(360, 76)
 
 	var s_n := StyleBoxFlat.new()
 	s_n.bg_color = COL_GOLD
