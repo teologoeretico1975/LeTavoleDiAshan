@@ -43,8 +43,8 @@ const COL_TILE_TEXT     := Color("1a1000")   # testo scuro su tile sbloccata
 
 # Quante colonne nella griglia dei pulsanti livello.
 const GRID_COLS: int     = 4
-const BTN_SIZE: float    = 110.0   # lato del pulsante quadrato
-const BTN_GAP: float     = 16.0    # spazio tra pulsanti
+const BTN_SIZE: float    = 140.0   # lato del pulsante quadrato
+const BTN_GAP: float     = 18.0    # spazio tra pulsanti
 
 
 # ---------------------------------------------------------------------------
@@ -103,25 +103,24 @@ func _setup_header() -> void:
 	var lbl := Label.new()
 	lbl.name = "LabelChapterTitle"
 	lbl.text = chapter_title
-	lbl.add_theme_font_size_override("font_size", 28)
+	lbl.add_theme_font_size_override("font_size", 34)
 	lbl.add_theme_color_override("font_color", COL_GOLD)
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	# Fascia orizzontale in cima — anchor_left=0, anchor_right=1 → larghezza schermo.
 	lbl.anchor_left   = 0.0
 	lbl.anchor_right  = 1.0
 	lbl.anchor_top    = 0.0
 	lbl.anchor_bottom = 0.0
-	lbl.offset_top    = 20.0
-	lbl.offset_bottom = 60.0
+	lbl.offset_top    = 12.0
+	lbl.offset_bottom = 76.0
 	add_child(lbl)
 
-	# Pulsante "< Capitoli" (placeholder — ChapterSelect non ancora implementato).
 	var back_btn := Button.new()
 	back_btn.name = "BackBtn"
 	back_btn.text = tr("BTN_BACK_CHAPTERS")
-	back_btn.add_theme_font_size_override("font_size", 18)
+	back_btn.add_theme_font_size_override("font_size", 26)
 	back_btn.add_theme_color_override("font_color", COL_GOLD)
+	back_btn.custom_minimum_size = Vector2(140.0, 60.0)
 	var style_n := StyleBoxFlat.new()
 	style_n.bg_color = Color(0, 0, 0, 0)
 	var style_h := StyleBoxFlat.new()
@@ -129,8 +128,14 @@ func _setup_header() -> void:
 	back_btn.add_theme_stylebox_override("normal",  style_n)
 	back_btn.add_theme_stylebox_override("hover",   style_h)
 	back_btn.add_theme_stylebox_override("pressed", style_h)
-	back_btn.position = Vector2(16.0, 20.0)
-	back_btn.size     = Vector2(140.0, 36.0)
+	back_btn.anchor_left   = 0.0
+	back_btn.anchor_right  = 0.0
+	back_btn.anchor_top    = 0.0
+	back_btn.anchor_bottom = 0.0
+	back_btn.offset_left   = 8.0
+	back_btn.offset_right  = 148.0
+	back_btn.offset_top    = 8.0
+	back_btn.offset_bottom = 68.0
 	add_child(back_btn)
 	back_btn.pressed.connect(_on_back_to_chapters)
 
@@ -164,20 +169,19 @@ func _build_level_grid() -> void:
 	scroll.anchor_right  = 1.0
 	scroll.anchor_top    = 0.0
 	scroll.anchor_bottom = 1.0
-	scroll.offset_top    = 70.0
+	scroll.offset_top    = 88.0
 	scroll.offset_bottom = 0.0
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.vertical_scroll_mode   = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	add_child(scroll)
 
-	# HBoxContainer centrato orizzontalmente — wrap attorno alla griglia.
-	var center := HBoxContainer.new()
+	# CenterContainer centra la griglia sia orizzontalmente che verticalmente.
+	var center := CenterContainer.new()
 	center.name = "CenterBox"
-	center.alignment = BoxContainer.ALIGNMENT_CENTER
 	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	center.size_flags_vertical   = Control.SIZE_EXPAND_FILL
 	scroll.add_child(center)
 
-	# MarginContainer per padding sopra/sotto la griglia.
 	var grid_wrap := MarginContainer.new()
 	grid_wrap.name = "GridWrap"
 	grid_wrap.add_theme_constant_override("margin_top",    int(BTN_GAP))
@@ -247,7 +251,7 @@ func _make_level_button(lvl_id: int, is_unlocked: bool, stars: int) -> Button:
 	else:
 		btn.text = "🔒"    # lucchetto unicode — fallback se il font non lo ha: "—"
 
-	btn.add_theme_font_size_override("font_size", 22)
+	btn.add_theme_font_size_override("font_size", 28)
 
 	# Collega il segnale solo per pulsanti sbloccati (i disabled non emettono pressed,
 	# ma è buona pratica connettere solo chi deve rispondere).
