@@ -123,16 +123,24 @@ func _build_chapter_list() -> void:
 	scroll.vertical_scroll_mode   = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	add_child(scroll)
 
-	var center := CenterContainer.new()
-	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	center.size_flags_vertical   = Control.SIZE_EXPAND_FILL
-	scroll.add_child(center)
+	var outer := VBoxContainer.new()
+	outer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	outer.size_flags_vertical   = Control.SIZE_EXPAND_FILL
+	scroll.add_child(outer)
+
+	var spacer_top := Control.new()
+	spacer_top.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	outer.add_child(spacer_top)
 
 	var vbox := VBoxContainer.new()
 	vbox.name = "ChapterList"
 	vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vbox.add_theme_constant_override("separation", int(CARD_GAP))
-	center.add_child(vbox)
+	outer.add_child(vbox)
+
+	var spacer_bot := Control.new()
+	spacer_bot.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	outer.add_child(spacer_bot)
 
 	for ch: int in range(1, NUM_CHAPTERS + 1):
 		var title: String = tr("CHAPTER_%d_TITLE" % ch)

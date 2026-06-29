@@ -175,9 +175,9 @@ func _build_level_grid() -> void:
 	scroll.vertical_scroll_mode   = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	add_child(scroll)
 
-	# CenterContainer centra la griglia sia orizzontalmente che verticalmente.
-	var center := CenterContainer.new()
+	var center := HBoxContainer.new()
 	center.name = "CenterBox"
+	center.alignment = BoxContainer.ALIGNMENT_CENTER
 	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	center.size_flags_vertical   = Control.SIZE_EXPAND_FILL
 	scroll.add_child(center)
