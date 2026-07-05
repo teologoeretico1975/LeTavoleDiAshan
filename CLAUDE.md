@@ -434,13 +434,21 @@ MainMenu → DailyPuzzleScreen → GameBoard (daily mode) → DailyPuzzleScreen
 | `Settings.tscn` + script | Volume musica (slider + %) e lingua; accessibile da MainMenu e GameBoard (⚙) |
 | `GameManager` | `goto_settings()` / `return_from_settings()` con scena di ritorno |
 
-### Strategia di monetizzazione
+### Monetizzazione
 
-Modello **freemium**:
-- **Capitoli I–II gratuiti** (32 livelli) — sufficiente per dimostrare il gameplay e il lore
-- **Sblocco completo IAP 0.99€** — capitoli III–VI (79 livelli), acquisto una tantum, nessun consumabile
-- **Daily Puzzle gratuito permanente** — leva di retention giornaliera, disponibile a tutti gli utenti anche senza acquisto
-- Nessun ads, nessun pay-to-win: il gioco è volutamente premium nel tono, coerente con l'estetica dark fantasy
+**Stato attuale**: tutti i 111 livelli sono gratuiti al lancio.
+Non esiste alcun gate IAP nel codice.
+
+**Piano post-lancio**: implementare IAP a €0.99 per sblocco Capitoli III-VI
+con grandfather clause — chi ha già completato livelli mantiene sempre l'accesso.
+
+**Logica futura da implementare in SaveManager:**
+```gdscript
+func is_level_accessible(chapter: int, level: int) -> bool:
+    if chapter <= 2: return true
+    if is_level_completed(chapter, level): return true
+    return is_full_game_unlocked()
+```
 
 ### Completato in sessione (2026-06-27 — tile art)
 
