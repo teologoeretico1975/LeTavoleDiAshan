@@ -559,6 +559,14 @@ func is_level_accessible(chapter: int, level: int) -> bool:
 
 **Pattern lezione — `ScrollContainer` in catene di container:** `ScrollContainer` non riceve larghezza dai genitori prima del layout pass se è innestato in più VBox/MarginContainer. La soluzione è usare `Label` direttamente nel VBox con `SIZE_EXPAND_FILL` invece di `ScrollContainer + Label`.
 
+### Completato in sessione (2026-07-07 — Pagina tester Closed Testing)
+
+| Componente | Note |
+|---|---|
+| `tester.html` (repo `LeTavoleDiAshanSite`) | Pagina bilingue IT/EN per reclutare i 12 tester del Closed Testing su Google Play; toggle lingua via JS vanilla (default IT); step: iscrizione Google Group → opt-in Play Console → installazione → istruzioni sui 14 giorni (3-4 aperture, 2-3 livelli a sessione, feedback a percystudio.dev@gmail.com); avviso preliminare su login con account Google corretto; FAQ breve |
+| Visibilità pagina | Non linkata in nav/footer di `index.html`/`privacy.html` — raggiungibile solo via link diretto condiviso privatamente; `noindex, nofollow` in meta + esclusa via nuovo `robots.txt` per evitare indicizzazione e iscrizioni casuali che diluirebbero l'engagement richiesto da Google |
+| Stile | Riusa palette/font del sito (Cinzel + EB Garamond, oro/teal), pattern `container-narrow` + card come `privacy.html` |
+
 ### Open point
 
 _Nessuno._
@@ -580,6 +588,7 @@ _Nessuno._
 
 | Priorità | Componente | Note |
 |---|---|---|
+| 4c | ~~**Pagina tester**~~ | ✅ Completato — `tester.html` su percystudio.it per reclutare i 12 tester del Closed Testing |
 | 5 | **Google Play setup** | Account developer, firma APK release, listing ASO-ottimizzato per search intent; aggiornare bottone "Coming soon" sul sito con link Play Store |
 
 #### Post-lancio
