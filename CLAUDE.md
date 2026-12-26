@@ -598,6 +598,12 @@ _Nessuno._
 | 6 | ~~**Animazioni**~~ | ✅ Transizioni fade-in/out tra schermate completate (2026-06-28) |
 | 7 | **MainMenu espanso** | Continua, Nuova Partita, Credits |
 
+#### Stato al 2026-12-26
+
+- **Google Play**: test chiuso in corso; i tester hanno la versione 2 (1.0.1 RC). Il prossimo aggiornamento vero: version code 3, poi Play Console, test chiuso, nuova release.
+- **Firma**: la password del keystore Android è cambiata il 2026-12-22 (stessa chiave per Google Play, export verificato) ed è nel password manager di Manuel; dei vecchi file resta solo `keystore\backup_2026-12-15`, fuori dal repo.
+- **Marchio**: dal 2026-12-15 Le Tavole di Ashan è uno dei giochi di **Percy Studio** (con Tarot Battle e Beach Gals). Marchio, colori e regole stanno nel repository privato `teologoeretico1975/percystudio-brand`; lo stato di tutto lo studio è nel suo `docs/DOCUMENTO_GENERALE.md`.
+
 ---
 
 ## Strategia Marketing (zero budget)
