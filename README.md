@@ -2,6 +2,7 @@
 
 Puzzle game N-puzzle (stile 8-puzzle / 15-puzzle) con ambientazione dark fantasy.
 Sviluppato con **Godot 4.6** in **GDScript**, target Android e Windows.
+È un gioco di **Percy Studio** (www.percystudio.it); su Google Play è in test chiuso (dicembre 2026).
 
 ## Gameplay
 
